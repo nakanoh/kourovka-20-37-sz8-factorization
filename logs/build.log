@@ -1,0 +1,3 @@
+$ lake --wfail build
+Build completed successfully (3226 jobs).
+PASS lake --wfail build, exit 0

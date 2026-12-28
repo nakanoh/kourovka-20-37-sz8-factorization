@@ -1,0 +1,41 @@
+$ python3 audit/kourovka_20_37/sz70.py
+Sz(8) order=29120 factors=70,416 triple_images=29120
+PASS. Word-certificate tamper rejections=5/5
+PASS exact replay of sz70.log
+$ python3 audit/kourovka_20_37/sz140.py
+Sz(8) order=29120 factors=208,140 triple_images=29120
+PASS. Word-certificate tamper rejections=5/5
+PASS exact replay of sz140.log
+$ python3 audit/kourovka_20_37/verify.py
+L2(29)  order=12180  subgroups=4  pairs=24  lift=17  direct=7  products=85260  omitted=[]
+L2(31)  order=14880  subgroups=5  pairs=24  lift=19  direct=5  products=74400  omitted=[]
+A8      order=20160  subgroups=1  pairs=42  lift=42  direct=0  products=0  omitted=[]
+L3(4)   order=20160  subgroups=3  pairs=42  lift=39  direct=3  products=60480  omitted=[]
+L2(37)  order=25308  subgroups=4  pairs=18  lift=16  direct=2  products=50616  omitted=[]
+U4(2)   order=25920  subgroups=3  pairs=35  lift=35  direct=0  products=0  omitted=[]
+Sz(8)   order=29120  subgroups=4  pairs=28  lift=20  direct=8  products=232960  omitted=[]
+L2(32)  order=32736  subgroups=3  pairs=24  lift=16  direct=8  products=261888  omitted=[]
+L2(41)  order=34440  subgroups=5  pairs=32  lift=24  direct=8  products=275520  omitted=[]
+L2(43)  order=39732  subgroups=4  pairs=24  lift=16  direct=8  products=317856  omitted=[]
+L2(47)  order=51888  subgroups=3  pairs=20  lift=13  direct=7  products=363216  omitted=[]
+groups=11  subgroups=39  unordered_pairs=313  lifted=257  direct=56  omitted=0
+products_checked=1722196  tamper_rejections=30/30
+PASS. Finite group calculations only. External inputs and scope are given in proof.md.
+PASS exact replay of verification.log
+PASS Suzuki tables and inverses
+PASS 64 translation rows, 65 residuals, 63 spanning-tree edges
+PASS Coverage.rows matches the eleven archived order and size lists
+PASS order 448 T, D same subgroup, same generator list = True
+PASS order 14 D, J same subgroup, same generator list = True
+PASS order 52 TJD, DTDTJDDTT same subgroup, same generator list = True
+PASS order 20 TTJ, T same subgroup, same generator list = True
+70 word sets agree with the archived rectangle
+70 70 416 29120 PASS
+140 word sets agree with the archived rectangle
+140 208 140 29120 PASS
+35 35 832 29120 PASS
+40 40 728 29120 PASS
+80 80 364 29120 PASS
+91 320 91 29120 PASS
+104 104 280 29120 PASS
+160 160 182 29120 PASS

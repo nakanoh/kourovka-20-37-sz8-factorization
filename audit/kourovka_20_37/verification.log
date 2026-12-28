@@ -1,0 +1,14 @@
+L2(29)  order=12180  subgroups=4  pairs=24  lift=17  direct=7  products=85260  omitted=[]
+L2(31)  order=14880  subgroups=5  pairs=24  lift=19  direct=5  products=74400  omitted=[]
+A8      order=20160  subgroups=1  pairs=42  lift=42  direct=0  products=0  omitted=[]
+L3(4)   order=20160  subgroups=3  pairs=42  lift=39  direct=3  products=60480  omitted=[]
+L2(37)  order=25308  subgroups=4  pairs=18  lift=16  direct=2  products=50616  omitted=[]
+U4(2)   order=25920  subgroups=3  pairs=35  lift=35  direct=0  products=0  omitted=[]
+Sz(8)   order=29120  subgroups=4  pairs=28  lift=20  direct=8  products=232960  omitted=[]
+L2(32)  order=32736  subgroups=3  pairs=24  lift=16  direct=8  products=261888  omitted=[]
+L2(41)  order=34440  subgroups=5  pairs=32  lift=24  direct=8  products=275520  omitted=[]
+L2(43)  order=39732  subgroups=4  pairs=24  lift=16  direct=8  products=317856  omitted=[]
+L2(47)  order=51888  subgroups=3  pairs=20  lift=13  direct=7  products=363216  omitted=[]
+groups=11  subgroups=39  unordered_pairs=313  lifted=257  direct=56  omitted=0
+products_checked=1722196  tamper_rejections=30/30
+PASS. Finite group calculations only. External inputs and scope are given in proof.md.

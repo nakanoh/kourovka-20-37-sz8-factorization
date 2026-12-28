@@ -1,0 +1,30 @@
+Challenge.lean 431 lines 11429 bytes
+Solution.lean 147 lines 5740 bytes
+Sz/Base.lean 62 lines 2629 bytes
+Sz/Check.lean 120 lines 5082 bytes
+Sz/Coverage.lean 91 lines 3890 bytes
+Sz/Direct104.lean 238 lines 200456 bytes
+Sz/Direct140.lean 238 lines 213166 bytes
+Sz/Direct160.lean 238 lines 207167 bytes
+Sz/Direct35.lean 239 lines 194823 bytes
+Sz/Direct40.lean 238 lines 194777 bytes
+Sz/Direct70.lean 238 lines 196815 bytes
+Sz/Direct80.lean 238 lines 197824 bytes
+Sz/Direct91.lean 238 lines 227439 bytes
+Sz/Extension.lean 187 lines 9299 bytes
+Sz/Lift.lean 42 lines 1555 bytes
+Sz/LiftCases.lean 62 lines 2642 bytes
+Sz/LiftTheory.lean 99 lines 4177 bytes
+Sz/LiftWords.lean 60 lines 2245 bytes
+Sz/Order.lean 343 lines 22421 bytes
+Sz/Ovoid.lean 54 lines 1472 bytes
+Sz/Words104.lean 1160 lines 27653 bytes
+Sz/Words140.lean 86 lines 1555 bytes
+Sz/Words160.lean 1034 lines 23553 bytes
+Sz/Words35.lean 2609 lines 62865 bytes
+Sz/Words40.lean 2312 lines 53228 bytes
+Sz/Words70.lean 125 lines 2281 bytes
+Sz/Words80.lean 1340 lines 30472 bytes
+Sz/Words91.lean 1241 lines 28413 bytes
+PASS regular files, module headers, size limits, forbidden-token check, metadata
+PASS 28 Lean modules, 22 aligned comparator entries

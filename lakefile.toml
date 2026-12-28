@@ -1,0 +1,14 @@
+name = "kourovka-20-37-sz8-factorization"
+version = "1.0.0"
+defaultTargets = ["Solution"]
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+[[lean_lib]]
+name = "Sz"
+globs = ["Sz.+"]
+[[lean_lib]]
+name = "Solution"
+[[lean_lib]]
+name = "Challenge"

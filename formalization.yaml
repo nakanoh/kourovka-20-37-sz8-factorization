@@ -1,0 +1,146 @@
+schema_version: "0.4"
+
+project:
+  name: "Kourovka 20.37 — Subset factorizations of Sz(8)"
+  description: >-
+    Every ordered factorization of 29120 is realized by subsets of the
+    Suzuki permutation group of degree 65. Two further theorems reduce
+    the proposed ceiling of 58799 to explicit inputs.
+  license: "Apache-2.0"
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+
+classification:
+  arxiv: ["math.GR", "math.CO"]
+  msc2020: ["20D06", "20D60"]
+
+sources:
+  - title: "Two factorizations of Sz(8) and a larger order range"
+    type: "other"
+    location: "audit/kourovka_20_37/proof.md"
+    relationship: "formalizes"
+    note: "Batch 12 Suzuki witnesses, arithmetic inventory and conditional reductions."
+  - title: "Kourovka 20.37"
+    authors: ["The Formal Conjectures Authors"]
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Kourovka/20_37.lean#L47-L49"
+    relationship: "adapts"
+    note: "The inner predicate is specialized to a concrete finite group."
+  - title: "Bildanov, Goryachenko and Vasil’ev (2020), Lemmas 2.1 and 2.2"
+    type: "other"
+    location: "https://arxiv.org/abs/2005.12003"
+    relationship: "background"
+    note: "The subgroup and extension arguments are proved here. The initial range remains a hypothesis."
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+
+review:
+  status: "AI-assisted formalization. No independent review or priority claim."
+
+verification:
+  scope: >-
+    All Solution targets and their proof dependencies. The eight direct cases,
+    subgroup lifts and F(Sz(8)) are unconditional. The order and composition
+    factor bounds take the small simple group result, classification and
+    remaining finite case evidence as arguments. Challenge is a separate template.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+declarations:
+  - lean: "Sz.Result.ovoid_generators"
+    module: "Solution"
+    status: "proved"
+    note: "The three permutation tables act by the indicated ovoid transformations."
+  - lean: "Sz.Result.order"
+    module: "Solution"
+    status: "proved"
+    note: "The specified permutation group has order 29120."
+  - lean: "Sz.Result.words_70"
+    module: "Solution"
+    status: "proved"
+    note: "The archived words realize 70 by 416."
+  - lean: "Sz.Result.words_140"
+    module: "Solution"
+    status: "proved"
+    note: "The archived words realize 208 by 140 before inversion."
+  - lean: "Sz.Result.pair_35"
+    module: "Solution"
+    status: "proved"
+    note: "Unconditional subset factorization of sizes 35 and 832."
+  - lean: "Sz.Result.pair_40"
+    module: "Solution"
+    status: "proved"
+    note: "Unconditional subset factorization of sizes 40 and 728."
+  - lean: "Sz.Result.pair_70"
+    module: "Solution"
+    status: "proved"
+    note: "Unconditional subset factorization of sizes 70 and 416."
+  - lean: "Sz.Result.pair_80"
+    module: "Solution"
+    status: "proved"
+    note: "Unconditional subset factorization of sizes 80 and 364."
+  - lean: "Sz.Result.pair_91"
+    module: "Solution"
+    status: "proved"
+    note: "Unconditional subset factorization of sizes 91 and 320."
+  - lean: "Sz.Result.pair_104"
+    module: "Solution"
+    status: "proved"
+    note: "Unconditional subset factorization of sizes 104 and 280."
+  - lean: "Sz.Result.pair_140"
+    module: "Solution"
+    status: "proved"
+    note: "Unconditional subset factorization of sizes 140 and 208."
+  - lean: "Sz.Result.pair_160"
+    module: "Solution"
+    status: "proved"
+    note: "Unconditional subset factorization of sizes 160 and 182."
+  - lean: "Sz.Result.subgroups"
+    module: "Solution"
+    status: "proved"
+    note: "Existence of subgroups of orders 448, 14, 52 and 20."
+  - lean: "Sz.Result.subgroup_lift"
+    module: "Solution"
+    status: "proved"
+    note: "Lift a subgroup factorization by a right transversal."
+  - lean: "Sz.Result.twenty_lifts"
+    module: "Solution"
+    status: "proved"
+    note: "All remaining smaller factors follow from subgroup arguments."
+  - lean: "Sz.Result.sz8_all"
+    module: "Solution"
+    status: "proved"
+    note: "The fixed Formal Conjectures predicate for Sz(8), in either orientation."
+  - lean: "Sz.Result.inventory"
+    module: "Solution"
+    status: "proved"
+    note: "The exact list of the 28 distinct smaller factors and their factorizations."
+  - lean: "Sz.Result.audit_arithmetic"
+    module: "Solution"
+    status: "proved"
+    note: "The eleven numerical rows give 313 pairs, 257 lifts and 56 direct entries."
+  - lean: "Sz.Result.row_reduction"
+    module: "Solution"
+    status: "proved"
+    note: "Sufficient subgroup and direct evidence for any numerical row, given the initial range."
+  - lean: "Sz.Result.normal_extension"
+    module: "Solution"
+    status: "proved"
+    note: "The property is closed under finite group extensions."
+  - lean: "Sz.Result.conditional_order_bound"
+    module: "Solution"
+    status: "proved"
+    note: "Conditional on the small range, classification and evidence for the other rows."
+  - lean: "Sz.Result.conditional_factor_bound"
+    module: "Solution"
+    status: "proved"
+    note: "The same inputs suffice for a specified composition series with bounded nonabelian factors."
+
+acknowledgements: >-
+  The original Batch 12 audit and Formal Conjectures supplied the computational
+  witnesses and problem statement. The implementation uses Lean and Mathlib.

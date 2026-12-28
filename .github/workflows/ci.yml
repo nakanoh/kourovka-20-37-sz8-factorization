@@ -1,0 +1,109 @@
+name: Lean verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Sz(8) factorizations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      LEAN_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: SHA256SUMS and release layout
+        run: |
+          set -euo pipefail
+          test "$(wc -l < SHA256SUMS)" -eq 68
+          sha256sum --check --strict SHA256SUMS
+          test "$(git ls-files '*.lean' | wc -l)" -eq 28
+          test "$(wc -l < Challenge.lean)" -eq 431
+          test "$(wc -c < Challenge.lean)" -eq 11429
+          python3 scripts/check_sources.py
+          python3 -c 'import json; t=json.load(open("comparator.json"))["theorem_names"]; assert len(set(t)) == len(t) == 22'
+
+      - name: Replay input certificates
+        run: bash scripts/check_input.sh
+
+      - name: Check Bubblewrap isolation
+        run: |
+          set -euo pipefail
+          if ! command -v bwrap >/dev/null || ! command -v apparmor_parser >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends bubblewrap apparmor
+          fi
+          bwrap --version
+          probe_sandbox() {
+            bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc -- /usr/bin/true
+          }
+          if ! probe_sandbox; then
+            # Permit only the sandbox executable to create user namespaces on this VM.
+            test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
+            sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+            probe_sandbox
+          fi
+
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+
+      - name: Fetch pinned Mathlib dependencies
+        run: |
+          set -euo pipefail
+          lean --version
+          mapfile -t imports < <(awk '$1=="public" && $2=="import" && $3~/^Mathlib\./ {print $3}' Sz/*.lean Challenge.lean Solution.lean | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          df -h .
+
+      - name: Build proof and statement modules
+        run: |
+          set -euo pipefail
+          ulimit -s 65536
+          lake --wfail build
+          lake build Challenge
+
+      - name: Audit axioms of all 22 targets
+        run: |
+          ulimit -s 65536
+          python3 scripts/check_axioms.py
+
+      - name: Replay all 28 modules with leanchecker
+        run: |
+          set -euo pipefail
+          ulimit -s 65536
+          mapfile -t modules < <(git ls-files 'Sz/*.lean' | sed 's@/@.@g;s/\.lean$//')
+          test "${#modules[@]}" -eq 26
+          lake env bash scripts/replay.sh "${modules[@]}" Challenge Solution
+
+      - name: Comparator in the standard sandbox
+        run: |
+          set -euo pipefail
+          ulimit -s 65536
+          unset COMPARATOR_BWRAP
+          lake comparator
+          git diff --exit-code

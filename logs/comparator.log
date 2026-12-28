@@ -1,0 +1,39 @@
+Local Comparator run. Isolated PID namespace and restricted filesystem.
+The built-in network sandbox cannot start on this host.
+$ lake comparator --inadvisably-no-sandbox
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [2166/2168] Replayed Challenge
+warning: Challenge.lean:323:8: declaration uses `sorry`
+warning: Challenge.lean:327:8: declaration uses `sorry`
+warning: Challenge.lean:330:8: declaration uses `sorry`
+warning: Challenge.lean:333:8: declaration uses `sorry`
+warning: Challenge.lean:336:8: declaration uses `sorry`
+warning: Challenge.lean:339:8: declaration uses `sorry`
+warning: Challenge.lean:342:8: declaration uses `sorry`
+warning: Challenge.lean:345:8: declaration uses `sorry`
+warning: Challenge.lean:348:8: declaration uses `sorry`
+warning: Challenge.lean:351:8: declaration uses `sorry`
+warning: Challenge.lean:354:8: declaration uses `sorry`
+warning: Challenge.lean:357:8: declaration uses `sorry`
+warning: Challenge.lean:360:8: declaration uses `sorry`
+warning: Challenge.lean:367:8: declaration uses `sorry`
+warning: Challenge.lean:371:8: declaration uses `sorry`
+warning: Challenge.lean:375:8: declaration uses `sorry`
+warning: Challenge.lean:380:8: declaration uses `sorry`
+warning: Challenge.lean:388:8: declaration uses `sorry`
+warning: Challenge.lean:391:8: declaration uses `sorry`
+warning: Challenge.lean:396:8: declaration uses `sorry`
+warning: Challenge.lean:400:8: declaration uses `sorry`
+warning: Challenge.lean:412:8: declaration uses `sorry`
+Build completed successfully (2168 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Sz.Result.ovoid_generators, Sz.Result.order, Sz.Result.words_70, Sz.Result.words_140, Sz.Result.pair_35, Sz.Result.pair_40, Sz.Result.pair_70, Sz.Result.pair_80, Sz.Result.pair_91, Sz.Result.pair_104, Sz.Result.pair_140, Sz.Result.pair_160, Sz.Result.subgroups, Sz.Result.subgroup_lift, Sz.Result.twenty_lifts, Sz.Result.sz8_all, Sz.Result.inventory, Sz.Result.audit_arithmetic, Sz.Result.row_reduction, Sz.Result.normal_extension, Sz.Result.conditional_order_bound, Sz.Result.conditional_factor_bound, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (3226 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Sz.Result.ovoid_generators, Sz.Result.order, Sz.Result.words_70, Sz.Result.words_140, Sz.Result.pair_35, Sz.Result.pair_40, Sz.Result.pair_70, Sz.Result.pair_80, Sz.Result.pair_91, Sz.Result.pair_104, Sz.Result.pair_140, Sz.Result.pair_160, Sz.Result.subgroups, Sz.Result.subgroup_lift, Sz.Result.twenty_lifts, Sz.Result.sz8_all, Sz.Result.inventory, Sz.Result.audit_arithmetic, Sz.Result.row_reduction, Sz.Result.normal_extension, Sz.Result.conditional_order_bound, Sz.Result.conditional_factor_bound, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+PASS Comparator, exit 0
+214.58s 87MB

@@ -1,0 +1,86 @@
+Individual module replays, grouped by run.
+$ leanchecker --verbose Sz.Base
+replaying Sz.Base
+PASS Sz.Base
+$ leanchecker --verbose Sz.Check
+replaying Sz.Check
+PASS Sz.Check
+$ leanchecker --verbose Sz.Coverage
+replaying Sz.Coverage
+PASS Sz.Coverage
+$ leanchecker --verbose Sz.Extension
+replaying Sz.Extension
+PASS Sz.Extension
+$ leanchecker --verbose Sz.Lift
+replaying Sz.Lift
+PASS Sz.Lift
+$ leanchecker --verbose Sz.LiftCases
+replaying Sz.LiftCases
+PASS Sz.LiftCases
+$ leanchecker --verbose Sz.LiftTheory
+replaying Sz.LiftTheory
+PASS Sz.LiftTheory
+$ leanchecker --verbose Sz.LiftWords
+replaying Sz.LiftWords
+PASS Sz.LiftWords
+$ leanchecker --verbose Sz.Order
+replaying Sz.Order
+PASS Sz.Order
+$ leanchecker --verbose Sz.Ovoid
+replaying Sz.Ovoid
+PASS Sz.Ovoid
+$ leanchecker --verbose Sz.Words104
+replaying Sz.Words104
+PASS Sz.Words104
+$ leanchecker --verbose Sz.Words140
+replaying Sz.Words140
+PASS Sz.Words140
+$ leanchecker --verbose Sz.Words160
+replaying Sz.Words160
+PASS Sz.Words160
+$ leanchecker --verbose Sz.Words35
+replaying Sz.Words35
+PASS Sz.Words35
+$ leanchecker --verbose Sz.Words40
+replaying Sz.Words40
+PASS Sz.Words40
+$ leanchecker --verbose Sz.Words70
+replaying Sz.Words70
+PASS Sz.Words70
+$ leanchecker --verbose Sz.Words80
+replaying Sz.Words80
+PASS Sz.Words80
+$ leanchecker --verbose Sz.Words91
+replaying Sz.Words91
+PASS Sz.Words91
+$ leanchecker --verbose Challenge
+replaying Challenge
+PASS Challenge
+$ leanchecker --verbose Solution
+replaying Solution
+PASS Solution
+$ leanchecker --verbose Sz.Direct35
+replaying Sz.Direct35
+PASS Sz.Direct35
+$ leanchecker --verbose Sz.Direct40
+replaying Sz.Direct40
+PASS Sz.Direct40
+$ leanchecker --verbose Sz.Direct70
+replaying Sz.Direct70
+PASS Sz.Direct70
+$ leanchecker --verbose Sz.Direct160
+replaying Sz.Direct160
+PASS Sz.Direct160
+$ leanchecker --verbose Sz.Direct104
+replaying Sz.Direct104
+PASS Sz.Direct104
+$ leanchecker --verbose Sz.Direct80
+replaying Sz.Direct80
+PASS Sz.Direct80
+$ leanchecker --verbose Sz.Direct91
+replaying Sz.Direct91
+PASS Sz.Direct91
+$ leanchecker --verbose Sz.Direct140
+replaying Sz.Direct140
+PASS Sz.Direct140
+PASS 28/28 modules

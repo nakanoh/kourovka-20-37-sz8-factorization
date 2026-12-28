@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Sz.Result.ovoid_generators",
+    "Sz.Result.order",
+    "Sz.Result.words_70",
+    "Sz.Result.words_140",
+    "Sz.Result.pair_35",
+    "Sz.Result.pair_40",
+    "Sz.Result.pair_70",
+    "Sz.Result.pair_80",
+    "Sz.Result.pair_91",
+    "Sz.Result.pair_104",
+    "Sz.Result.pair_140",
+    "Sz.Result.pair_160",
+    "Sz.Result.subgroups",
+    "Sz.Result.subgroup_lift",
+    "Sz.Result.twenty_lifts",
+    "Sz.Result.sz8_all",
+    "Sz.Result.inventory",
+    "Sz.Result.audit_arithmetic",
+    "Sz.Result.row_reduction",
+    "Sz.Result.normal_extension",
+    "Sz.Result.conditional_order_bound",
+    "Sz.Result.conditional_factor_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
